@@ -32,8 +32,8 @@ export default function PetCard({pet, adopt, returnPet}) {
 
         {!pet.adopted ? (
             <button onClick={() => adopt(pet.id)} style={{
-                padding: "8px, 12px", 
-                background: "61b04c", 
+                padding: "8px 12px", 
+                background: "#61b04c", 
                 color: "white", 
                 border: "none", 
                 borderRadius: 5, 
@@ -44,15 +44,15 @@ export default function PetCard({pet, adopt, returnPet}) {
             ) : (
                 <>
                 <p style={{color: "green", fontWeight: "bold" }}>Adopted</p>
-                <button onClick={() => returnPet{pet.id}} style={{
+                <button onClick={() => returnPet(pet.id)} style={{
                     padding: "6px 10px", 
                     background: "red", 
                     color: "white", 
                     border: "none", 
-                    borderRadius: 5
-                    }}></button>
+                    borderRadius: 5,
+                    cursor: "pointer",
+                    }}>Return</button>
                 </>
-            )
-        )}
+            )}
     </div>
 }

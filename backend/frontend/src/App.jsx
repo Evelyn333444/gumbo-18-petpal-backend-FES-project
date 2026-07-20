@@ -36,17 +36,25 @@ export default function App() {
   return (
     <div style={{textAlign: "center", marginBottom: "20px"}}>
       <h1>PetPal Express</h1>
-      <button onClick={loadPets} style={{padding: "10px 20px", marginBottom: "20px"}}>
-        Refresh <Pets></Pets>
+      
+      <button 
+      onClick={loadPets} 
+      style={{padding: "10px 20px", marginBottom: "20px"}}
+      >
+        Refresh Pets
       </button>
+      
       {loading && <p> Loading pets...</p>}
-      <div style={{display: "flex", 
+      <div 
+      style={{
+        display: "flex", 
         justifyContent: "center", 
         gap: 20, 
         flexWrap: "wrap"}}>
 
           {pets.map((pet) => {
-            <PetCard key={pet.id} 
+            <PetCard 
+            key={pet.id} 
             pet={pet} 
             adopt={adopt} 
             returnPet={returnPet} 
