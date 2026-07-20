@@ -4,11 +4,16 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon index.js"
+    "predev": "lsof -ti tcp:3000 | xargs kill -9 2>/dev/null; lsof -ti tcp:5173 | xargs kill -9 2>/dev/null || true",
+    "dev": "concurrently \"nodemon index.js\" \"npm run dev --prefix frontend\"",
+    "dev:api": "nodemon index.js",
+    "build:frontend": "npm run build --prefix frontend",
+    "start": "npm run build:frontend && node index.js"
   },
   "keywords": [],
   "type": "module",
   "devDependencies": {
+    "concurrently": "^9.2.0",
     "nodemon": "^3.1.14"
   },
   "dependencies": {
