@@ -1,0 +1,10 @@
+{
+  "name": "petpal",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix backend/frontend",
+    "dev": "npm run dev --prefix backend",
+    "start": "npm run start --prefix backend",
+    "stop": "lsof -ti tcp:3000 | xargs kill -9 2>/dev/null; lsof -ti tcp:5173 | xargs kill -9 2>/dev/null || true"
+  }
+}
