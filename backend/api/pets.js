@@ -13,6 +13,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const pets = [await makePet(1), await makePet(2), await makePet(3)];
-  return res.status(200).json(pets);
+  try {
+    const pets = await Promise.all([makePet(1), makePet(2), makePet(3)]);
+    return res.status(200).json(pets);
+  } catch (err) {
+    console.error("pets api error:", err);
+    return res.status(500).json({ error: "Failed to load pets" });
+  }
 }

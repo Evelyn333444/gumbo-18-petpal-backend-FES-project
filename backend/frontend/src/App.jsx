@@ -6,13 +6,25 @@ const API = "/api";
 export default function App() {
   const [pets, setPets] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   async function loadPets() {
     setLoading(true);
+    setError(null);
     try {
       const res = await fetch(`${API}/pets`);
+      if (!res.ok) {
+        throw new Error(`API error (${res.status})`);
+      }
       const data = await res.json();
       setPets(data);
+    } catch (err) {
+      setError(
+        err.message === "Failed to fetch"
+          ? "Could not reach the API. Check that /api/pets is deployed."
+          : err.message,
+      );
+      setPets([]);
     } finally {
       setLoading(false);
     }
@@ -48,6 +60,7 @@ export default function App() {
       </button>
 
       {loading && <p>Loading pets...</p>}
+      {error && <p style={{ color: "red" }}>{error}</p>}
 
       <div
         style={{

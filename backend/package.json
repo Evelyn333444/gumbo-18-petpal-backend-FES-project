@@ -4,12 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "predev": "lsof -ti tcp:3000 | xargs kill -9 2>/dev/null; lsof -ti tcp:5173 | xargs kill -9 2>/dev/null; true",
-    "dev": "concurrently -k \"nodemon index.js\" \"npm run dev --prefix frontend\"",
+    "stop": "lsof -ti tcp:3000 | xargs kill -9 2>/dev/null; lsof -ti tcp:5173 | xargs kill -9 2>/dev/null; true",
+    "predev": "npm run stop",
+    "dev": "concurrently -n api,web -c blue,green \"nodemon index.js\" \"npm run dev --prefix frontend\"",
     "dev:api": "nodemon index.js",
     "build:frontend": "npm run build --prefix frontend",
-    "start": "npm run build:frontend && node index.js",
-    "stop": "lsof -ti tcp:3000 | xargs kill -9 2>/dev/null; lsof -ti tcp:5173 | xargs kill -9 2>/dev/null; true"
+    "prestart": "npm run build:frontend",
+    "start": "node index.js"
   },
   "keywords": [],
   "type": "module",
