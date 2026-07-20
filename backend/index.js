@@ -3,6 +3,7 @@ import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 import fs from "fs";
+import { makePet } from "./lib/pets.js";
 
 const app = express();
 const PORT = 3000;
@@ -10,39 +11,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const frontendDist = path.join(__dirname, "frontend", "dist");
 
 app.use(cors());
-
-async function dogPic() {
-  const res = await fetch("https://dog.ceo/api/breeds/image/random");
-  const data = await res.json();
-  return data.message;
-}
-
-async function catPic() {
-  const res = await fetch("https://api.thecatapi.com/v1/images/search");
-  const data = await res.json();
-  return data[0].url;
-}
-
-async function makePet(id) {
-  const names = ["Luna", "Max", "Gumbo", "Patricia"];
-  const types = ["Cat", "Dog", "Fish"];
-  const traits = ["Playful", "Shy", "Grumpy", "Curious"];
-  const type = types[Math.floor(Math.random() * types.length)];
-
-  let image;
-  if (type === "Dog") image = await dogPic();
-  else if (type === "Cat") image = await catPic();
-  else image = "https://picsum.photos/200/200";
-
-  return {
-    id,
-    name: names[Math.floor(Math.random() * names.length)],
-    type,
-    trait: traits[Math.floor(Math.random() * traits.length)],
-    image,
-    adopted: false,
-  };
-}
 
 app.get("/api/pets", async (req, res) => {
   const pets = [await makePet(1), await makePet(2), await makePet(3)];
@@ -61,13 +29,24 @@ if (fs.existsSync(frontendDist)) {
   });
 } else {
   app.get("/", (req, res) => {
+    res.redirect("http://localhost:5173");
+  });
+
+  app.get(/.*/, (req, res) => {
+    if (req.path.startsWith("/api")) {
+      return res.status(404).json({ error: "Not found" });
+    }
+
     res.send(`
       <html>
-        <body style="font-family: sans-serif; padding: 2rem;">
+        <body style="font-family: sans-serif; padding: 2rem; max-width: 640px; margin: 0 auto;">
           <h1>PetPal API is running</h1>
-          <p>The frontend is not built yet. Run one of these:</p>
-          <pre>npm run dev</pre>
-          <p>Then open <a href="http://localhost:5173">http://localhost:5173</a></p>
+          <p>The React app runs separately during development.</p>
+          <p><strong>Open the app:</strong> <a href="http://localhost:5173">http://localhost:5173</a></p>
+          <p>Make sure you started both servers:</p>
+          <pre>cd backend\nnpm run dev</pre>
+          <p>Or build the frontend and serve everything on port 3000:</p>
+          <pre>cd backend\nnpm run start</pre>
         </body>
       </html>
     `);
