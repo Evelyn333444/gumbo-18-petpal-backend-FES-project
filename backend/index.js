@@ -40,12 +40,13 @@ async function makePet(id){
     };
 }
 
-app.get("/api/peths", async (req, res) => {
+app.get("/api/pets", async (req, res) => {
     const pets = [await makePet(1), await makePet(2), await makePet(3)];
     res.json(pets);
 });
 
-app.post("/api/adopt/:id", (req, res) => res.json({message: "Adopted!"}))
+app.post("/api/adopt/:id", (req, res) => res.json({message: "Adopted!"}));
+app.delete("/api/return/:id", (req, res) => res.json({message: "Returned!"}));
 
 app.listen(PORT, () => {
     console.log(`Working PetPal API at http://localhost:${PORT}`);
